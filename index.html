@@ -190,7 +190,7 @@ footer img{height:46px}
 <script>
 {
 const MONO="img/mono-preto.png";
-const CATS=["Bolsas","Clutches","Colares","Brincos","Conjuntos","Anéis","Pulseiras","Braceletes","Cabelo","Lenços","Relógios","Óculos"];
+const CATS=["Bolsas","Clutches","Colares","Colares longos","Brincos","Conjuntos","Anéis","Pulseiras","Braceletes","Cabelo","Lenços","Relógios","Óculos"];
 const SUBS=["Brincos","Colares","Anéis","Pulseiras","Braceletes","Conjuntos","Cabelo"];
 // Vitrine: uma linha por peça. fotos = arquivos em img/. opcoes = variações (cada uma com sua foto).
 const MB="Micro bag · Marca SD · Não cabe celular";
@@ -235,7 +235,14 @@ const P=[
  {id:"brinco-earhook-prata",ref:"TP0045",n:"Brinco earhook prata",c:"Brincos",p:49,meta:"Linha básica",fotos:["brinco-earhook-prata"],tag:"Novidade"},
  {id:"brinco-longo-strass",ref:"TP0046",n:"Brinco longo strass",c:"Brincos",p:49,meta:"Linha básica",fotos:["brinco-longo-strass"],tag:"Novidade"},
  {id:"brinco-perola-gota",ref:"TP0047",n:"Brinco pérola gota",c:"Brincos",p:49,meta:"Linha básica",fotos:["brinco-perola-gota"],tag:"Novidade"},
- {id:"brinco-perola-argola",ref:"TP0047",n:"Brinco argola com pérola",c:"Brincos",p:49,meta:"Linha básica",fotos:["brinco-perola-argola"],tag:"Novidade"}
+ {id:"brinco-perola-argola",ref:"TP0047",n:"Brinco argola com pérola",c:"Brincos",p:49,meta:"Linha básica",fotos:["brinco-perola-argola"],tag:"Novidade"},
+ {id:"earhook-franja",n:"Brinco earhook multicolorido com franja",c:"Brincos",p:49.9,meta:"Pedras coloridas e franja dourada",fotos:["earhook-franja"],tag:"Novidade"},
+ {id:"brinco-strass-fume",n:"Brinco dourado com strass fumê",c:"Brincos",p:null,meta:"Valor a confirmar",fotos:["brinco-strass-fume"],tag:"Novidade"},
+ {id:"terco-nossa-senhora",n:"Terço Nossa Senhora com pérolas",c:"Colares longos",p:null,meta:"Marca SD · Linha religiosa",fotos:["terco-nossa-senhora"],tag:"Novidade"},
+ {id:"terco-divino",n:"Terço Divino Espírito Santo",c:"Colares longos",p:null,meta:"Marca SD · Linha religiosa",fotos:["terco-divino"],tag:"Novidade"},
+ {id:"colar-perolas-medalha",n:"Colar de pérolas com medalha Nossa Senhora",c:"Colares longos",p:null,meta:"Marca SD · Linha religiosa",fotos:["colar-perolas-medalha"],tag:"Novidade"},
+ {id:"bracelete-no",n:"Bracelete nó",c:"Braceletes",p:49.9,meta:"Aço inoxidável",fotos:["bracelete-no"],tag:"Novidade"},
+ {id:"conj-organico",n:"Conjunto orgânico esmaltado",c:"Conjuntos",p:59.9,meta:"Colar e brincos · formato orgânico",fotos:["organico-branco","organico-preto","organico-rosa"],tag:"Novidade",op:"Cor",opcoes:[["Branco","organico-branco"],["Preto","organico-preto"],["Rosa","organico-rosa"]]}
 ];
 const R=[
  {pts:200,n:"Mimo TP",d:"Uma surpresinha embalada na caixa preta da loja."},
@@ -272,11 +279,11 @@ function card(p){
   ${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.fotos.length>1?`<span class="dots">${p.fotos.map((_,i)=>`<button data-g="${p.id}" data-i="${i}" aria-label="Foto ${i+1}"></button>`).join("")}</span>`:""}</div>
   <h3>${esc(p.n)}</h3><div class="meta">${esc(p.meta||p.c)}${(p.opcoes&&p.opcoes[0][2])||p.ref?` · Ref. ${esc((p.opcoes&&(p.opcoes.find(x=>x[0]===(pick[p.id]||p.opcoes[0][0]))||[])[2])||p.ref)}`:""}</div>
   ${p.opcoes?`<div class="ops"><span>${p.op}:</span>${p.opcoes.map(([o])=>`<button data-o="${p.id}" data-v="${o}" class="${(pick[p.id]||p.opcoes[0][0])===o?"on":""}">${o}</button>`).join("")}</div>`:""}
-  <div class="row"><span class="price">${brl(p.p)}</span><span class="earn">+${ptsFor(p.p)} pontos</span></div>
+  <div class="row"><span class="price">${p.p?brl(p.p):"Valor sob consulta"}</span>${p.p?`<span class="earn">+${ptsFor(p.p)} pontos</span>`:""}</div>
   <button data-add="${p.id}" class="add ${inBag?"in":""}">${inBag?"Na sacolinha ✓":"Quero esta"}</button></div>`;
 }
 const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const SIN=[["choker","chocker","choquer","gargantilha"],["colar","corrente","cordao","colares","colarzinho"],["brinco","brincos","earcuff","earhook","argola"],["anel","aneis","anelzinho"],["bolsa","bag","bolsinha","bolsas","micro","clutch","carteira"],["presilha","piranha","prendedor","grampo","cabelo","presilhas"],["dourado","dourada","ouro","gold"],["prata","prateado","prateada","aco","inox","inoxidavel"],["perola","perolas","perolado"],["coracao","coracoes","coracaozinho"],["filhos","filho","filha","menino","menina","familia","mae"],["elos","elo","corrente"],["conjunto","kit","conjuntos"],["strass","brilho","cristal","cravejado","pedras","pedra"],["lenco","lencos","echarpe"]];
+const SIN=[["choker","chocker","choquer","gargantilha"],["colar","corrente","cordao","colares","colarzinho"],["brinco","brincos","earcuff","earhook","argola"],["anel","aneis","anelzinho"],["bolsa","bag","bolsinha","bolsas","micro","clutch","carteira"],["presilha","piranha","prendedor","grampo","cabelo","presilhas"],["dourado","dourada","ouro","gold"],["prata","prateado","prateada","aco","inox","inoxidavel"],["perola","perolas","perolado"],["no","nozinho","bracelete","pulseira"],["organico","esmaltado","esmalte"],["terco","religioso","religiosa","santa","nossa","senhora","divino","fe","cruz"],["coracao","coracoes","coracaozinho"],["filhos","filho","filha","menino","menina","familia","mae"],["elos","elo","corrente"],["conjunto","kit","conjuntos"],["strass","brilho","cristal","cravejado","pedras","pedra"],["lenco","lencos","echarpe"]];
 const expand=w=>{for(const g of SIN)if(g.some(x=>x.startsWith(w)||(w.length>3&&w.startsWith(x))))return g;return[w]};
 const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}return d+(a.length-i)+(b.length-j)<=1};
 const hay=p=>norm([p.n,p.c,p.sub||"",p.meta||"",p.ref||"",...(p.opcoes||[]).map(o=>o[0]+" "+(o[2]||""))].join(" "));
@@ -285,11 +292,11 @@ function grid(){
   const list=P.filter(p=>q?match(p,q):(cat==="Todas"||p.c===cat||(cat==="Novidades"&&p.tag==="Novidade")));
   $("grid").innerHTML=list.length?list.map(card).join(""):q?`<p class="empty" style="grid-column:1/-1">Não encontramos "${esc(q)}" no catálogo. Chame a loja no <a href="https://wa.me/${ZAP}?text=${encodeURIComponent("Olá! Procuro: "+q)}" target="_blank" rel="noopener">WhatsApp</a> que a gente te ajuda.</p>`:`<p class="empty" style="grid-column:1/-1">${cat} chegando em breve no catálogo. Enquanto isso, chame a loja no WhatsApp.</p>`;
 }
-function totals(){let q=0,t=0;for(const[k,n]of Object.entries(bag)){const f=find(k);if(f){q+=n;t+=f.p.p*n}}return{q,t}}
+function totals(){let q=0,t=0;for(const[k,n]of Object.entries(bag)){const f=find(k);if(f){q+=n;t+=(f.p.p||0)*n}}return{q,t}}
 function cart(){
   const ks=Object.keys(bag).filter(find);
   $("lines").innerHTML=ks.length?ks.map(k=>{const{p,o,foto,ref}=find(k);return`<div class="line"><div class="th"><img src="${ph(foto)}" alt=""></div>
-   <div><b style="font-weight:500">${esc(p.n)}</b><div style="font-size:13px;color:var(--soft)">${ref?"Ref. "+esc(ref)+" · ":""}${o?esc(p.op+" "+o.toLowerCase())+" · ":""}${brl(p.p)} cada</div></div>
+   <div><b style="font-weight:500">${esc(p.n)}</b><div style="font-size:13px;color:var(--soft)">${ref?"Ref. "+esc(ref)+" · ":""}${o?esc(p.op+" "+o.toLowerCase())+" · ":""}${p.p?brl(p.p)+" cada":"valor a confirmar"}</div></div>
    <div class="qty"><button data-q="${k}" data-d="-1" aria-label="Menos">−</button><span style="min-width:22px;text-align:center">${bag[k]}</span><button data-q="${k}" data-d="1" aria-label="Mais">+</button></div></div>`}).join(""):`<p class="empty">Sua sacolinha está vazia. Escolha peças na <a href="#vitrine">vitrine</a>.</p>`;
   const{q,t}=totals();$("cnt").textContent=q;$("sq").textContent=q;$("st").textContent=brl(t);$("sp").textContent=ptsFor(t)+(niverMonth()?" (dobro de aniversário)":"");
 }
@@ -306,11 +313,11 @@ function hero(){
     for(const k of["nome","zap","niver","cidade","insta","pref","como"])if(cad[k]&&!$("c-"+k).value)$("c-"+k).value=cad[k];}
   $("needcad").hidden=!!cad;
 }
-function strip(){$("strip").innerHTML=P.filter(p=>p.tag==="Novidade").map(p=>`<a href="#novidades"><img src="${ph(p.fotos[0])}" alt="" loading="lazy"><b>${esc(p.n)}</b><span>${brl(p.p)}</span></a>`).join("")}
+function strip(){$("strip").innerHTML=P.filter(p=>p.tag==="Novidade").map(p=>`<a href="#novidades"><img src="${ph(p.fotos[0])}" alt="" loading="lazy"><b>${esc(p.n)}</b><span>${p.p?brl(p.p):"Sob consulta"}</span></a>`).join("")}
 function all(){strip();chips();grid();watch();cart();rewards();hero()}
 function msg(){
   const{t}=totals();
-  const l=Object.keys(bag).filter(find).map(k=>{const{p,o,ref}=find(k);return`• ${bag[k]}x ${p.n}${o?` (${p.op.toLowerCase()} ${o.toLowerCase()})`:""}${ref?` · Ref. ${ref}`:""}: ${brl(p.p*bag[k])}`});
+  const l=Object.keys(bag).filter(find).map(k=>{const{p,o,ref}=find(k);return`• ${bag[k]}x ${p.n}${o?` (${p.op.toLowerCase()} ${o.toLowerCase()})`:""}${ref?` · Ref. ${ref}`:""}: ${p.p?brl(p.p*bag[k]):"valor a confirmar"}`});
   return["Olá, TP Acessórios! 🖤","","Quero fazer este pedido pelo catálogo:","",...l,"",`Total: ${brl(t)}`,`Pontos: ${ptsFor(t)}`,"",
    "Meu pré-cadastro:",`Nome: ${cad?.nome||""}`,`WhatsApp: ${cad?.zap||""}`,`Aniversário: ${cad?.niver?cad.niver.split("-").reverse().join("/"):""}`,`Cidade: ${cad?.cidade||""}`,`Instagram: ${cad?.insta||""}`,`Prefere: ${cad?.pref||""}`,`Conheceu por: ${cad?.como||""}`].join("\n");
 }
