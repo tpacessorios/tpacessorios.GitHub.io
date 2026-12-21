@@ -237,12 +237,20 @@ const P=[
  {id:"brinco-perola-gota",ref:"TP0047",n:"Brinco pérola gota",c:"Brincos",p:49,meta:"Linha básica",fotos:["brinco-perola-gota"],tag:"Novidade"},
  {id:"brinco-perola-argola",ref:"TP0047",n:"Brinco argola com pérola",c:"Brincos",p:49,meta:"Linha básica",fotos:["brinco-perola-argola"],tag:"Novidade"},
  {id:"earhook-franja",n:"Brinco earhook multicolorido com franja",c:"Brincos",p:49.9,meta:"Pedras coloridas e franja dourada",fotos:["earhook-franja"],tag:"Novidade"},
- {id:"brinco-strass-fume",n:"Brinco dourado com strass fumê",c:"Brincos",p:null,meta:"Valor a confirmar",fotos:["brinco-strass-fume"],tag:"Novidade"},
+ {id:"brinco-strass-fume",n:"Brinco dourado com strass fumê",c:"Brincos",p:null,meta:"Linha básica",fotos:["brinco-strass-fume"],tag:"Novidade"},
  {id:"terco-nossa-senhora",n:"Terço Nossa Senhora com pérolas",c:"Colares longos",p:null,meta:"Marca SD · Linha religiosa",fotos:["terco-nossa-senhora"],tag:"Novidade"},
  {id:"terco-divino",n:"Terço Divino Espírito Santo",c:"Colares longos",p:null,meta:"Marca SD · Linha religiosa",fotos:["terco-divino"],tag:"Novidade"},
  {id:"colar-perolas-medalha",n:"Colar de pérolas com medalha Nossa Senhora",c:"Colares longos",p:null,meta:"Marca SD · Linha religiosa",fotos:["colar-perolas-medalha"],tag:"Novidade"},
  {id:"bracelete-no",n:"Bracelete nó",c:"Braceletes",p:49.9,meta:"Aço inoxidável",fotos:["bracelete-no"],tag:"Novidade"},
- {id:"conj-organico",n:"Conjunto orgânico esmaltado",c:"Conjuntos",p:59.9,meta:"Colar e brincos · formato orgânico",fotos:["organico-branco","organico-preto","organico-rosa"],tag:"Novidade",op:"Cor",opcoes:[["Branco","organico-branco"],["Preto","organico-preto"],["Rosa","organico-rosa"]]}
+ {id:"conj-organico",n:"Conjunto orgânico esmaltado",c:"Conjuntos",p:59.9,meta:"Colar e brincos · formato orgânico",fotos:["organico-branco","organico-preto","organico-rosa"],tag:"Novidade",op:"Cor",opcoes:[["Branco","organico-branco"],["Preto","organico-preto"],["Rosa","organico-rosa"]]},
+ {id:"clutch-preta-oval",n:"Clutch preta oval",c:"Clutches",meta:"Clutch",fotos:["clutch-preta-oval"],p:null,tag:"Novidade"},
+ {id:"clutch-perolada",n:"Clutch perolada listrada",c:"Clutches",meta:"Clutch",fotos:["clutch-perolada"],p:null,tag:"Novidade"},
+ {id:"clutch-nude",n:"Clutch nude",c:"Clutches",meta:"Clutch",fotos:["clutch-nude"],p:null,tag:"Novidade"},
+ {id:"clutch-palha-bola",n:"Clutch de palha oval com fecho bola",c:"Clutches",meta:"Clutch",fotos:["clutch-palha-bola"],p:null,tag:"Novidade"},
+ {id:"conjunto-dourado-organico",n:"Conjunto dourado orgânico",c:"Conjuntos",meta:"Colar e brincos",fotos:["conjunto-dourado-organico"],p:null,tag:"Novidade"},
+ {id:"conjunto-circulo-dourado",n:"Conjunto círculo dourado",c:"Conjuntos",meta:"Colar e brincos",fotos:["conjunto-circulo-dourado"],p:null,tag:"Novidade"},
+ {id:"brinco-sd-perolas",n:"Brinco oval com pérolas",c:"Brincos",meta:"Marca SD",fotos:["brinco-sd-perolas"],p:null,tag:"Novidade"},
+ {id:"brinco-flor-azul",n:"Brinco flor azul",c:"Brincos",meta:"3 modelos",fotos:["flor-azul-1","flor-azul-2","flor-azul-3"],p:null,tag:"Novidade",op:"Modelo",opcoes:[["Modelo 1","flor-azul-1"],["Modelo 2","flor-azul-2"],["Modelo 3","flor-azul-3"]]}
 ];
 const R=[
  {pts:200,n:"Mimo TP",d:"Uma surpresinha embalada na caixa preta da loja."},
@@ -279,7 +287,7 @@ function card(p){
   ${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.fotos.length>1?`<span class="dots">${p.fotos.map((_,i)=>`<button data-g="${p.id}" data-i="${i}" aria-label="Foto ${i+1}"></button>`).join("")}</span>`:""}</div>
   <h3>${esc(p.n)}</h3><div class="meta">${esc(p.meta||p.c)}${(p.opcoes&&p.opcoes[0][2])||p.ref?` · Ref. ${esc((p.opcoes&&(p.opcoes.find(x=>x[0]===(pick[p.id]||p.opcoes[0][0]))||[])[2])||p.ref)}`:""}</div>
   ${p.opcoes?`<div class="ops"><span>${p.op}:</span>${p.opcoes.map(([o])=>`<button data-o="${p.id}" data-v="${o}" class="${(pick[p.id]||p.opcoes[0][0])===o?"on":""}">${o}</button>`).join("")}</div>`:""}
-  <div class="row"><span class="price">${p.p?brl(p.p):"Valor sob consulta"}</span>${p.p?`<span class="earn">+${ptsFor(p.p)} pontos</span>`:""}</div>
+  <div class="row"><span class="price">${p.p?brl(p.p):"Valor a consultar"}</span>${p.p?`<span class="earn">+${ptsFor(p.p)} pontos</span>`:""}</div>
   <button data-add="${p.id}" class="add ${inBag?"in":""}">${inBag?"Na sacolinha ✓":"Quero esta"}</button></div>`;
 }
 const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -313,7 +321,7 @@ function hero(){
     for(const k of["nome","zap","niver","cidade","insta","pref","como"])if(cad[k]&&!$("c-"+k).value)$("c-"+k).value=cad[k];}
   $("needcad").hidden=!!cad;
 }
-function strip(){$("strip").innerHTML=P.filter(p=>p.tag==="Novidade").map(p=>`<a href="#novidades"><img src="${ph(p.fotos[0])}" alt="" loading="lazy"><b>${esc(p.n)}</b><span>${p.p?brl(p.p):"Sob consulta"}</span></a>`).join("")}
+function strip(){$("strip").innerHTML=P.filter(p=>p.tag==="Novidade").map(p=>`<a href="#novidades"><img src="${ph(p.fotos[0])}" alt="" loading="lazy"><b>${esc(p.n)}</b><span>${p.p?brl(p.p):"A consultar"}</span></a>`).join("")}
 function all(){strip();chips();grid();watch();cart();rewards();hero()}
 function msg(){
   const{t}=totals();
