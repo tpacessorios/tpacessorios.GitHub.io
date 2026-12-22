@@ -116,7 +116,8 @@ footer img{height:46px}
 .ban a{align-self:start;margin-top:6px;border:1px solid var(--invink);color:var(--invink);padding:10px 18px;text-decoration:none;font-size:14px}
 .ban a:hover{background:var(--invink);color:var(--inv)}
 .ban.light{background:var(--paper,#fff);color:var(--ink,#111);border:1px solid currentColor}.ban.light a{border-color:currentColor;color:inherit}.ban.light a:hover{background:#111;color:#fff}
-@media(max-width:760px){.bans{grid-template-columns:1fr}.ban{min-height:220px}.ban img{min-height:220px}}
+.ban .slides{position:relative;min-height:260px}.ban .slides img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}.ban .slides img.on{opacity:1}
+@media(max-width:760px){.bans{grid-template-columns:1fr}.ban .slides{min-height:240px}.ban{min-height:220px}.ban img{min-height:220px}}
 @media(max-width:760px){.hero .wrap,.cart{grid-template-columns:1fr}form.cad{grid-template-columns:1fr}.brand span{display:none}nav a{padding:10px 8px;font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -139,8 +140,8 @@ footer img{height:46px}
 
 <main class="wrap">
 <section class="bans" id="banners">
-  <div class="ban"><div class="tx"><small>Coleção de fim de ano</small><h3>Você merece brilhar</h3><p>Brincos escolhidos a dedo para as festas e a virada.</p><a href="#brilhar">Confira sugestões</a></div><img id="ban1" src="img/earcuff-coracao-sd.jpg" alt="Coleção de fim de ano"></div>
-  <div class="ban light"><div class="tx"><small>Natal TP</small><h3>Já escolheu seus gifts de Natal?</h3><p>Brincos pequenos e delicados, perfeitos para presentear.</p><a href="#gifts">Confira aqui opções</a></div><img id="ban2" src="img/brinco-espiral-dourado.jpg" alt="Gifts de Natal"></div>
+  <div class="ban"><div class="tx"><small>Coleção de fim de ano</small><h3>Você merece brilhar</h3><p>Brincos escolhidos a dedo para as festas e a virada.</p><a href="#brilhar">Confira sugestões</a></div><div class="slides"><img src="img/ban-brilhar-1.jpg" alt="Coleção de fim de ano" class=on><img src="img/ban-brilhar-2.jpg" alt="Coleção de fim de ano"><img src="img/ban-brilhar-3.jpg" alt="Coleção de fim de ano"><img src="img/ban-brilhar-4.jpg" alt="Coleção de fim de ano"></div></div>
+  <div class="ban light"><div class="tx"><small>Natal TP</small><h3>Já escolheu seus gifts de Natal?</h3><p>Brincos pequenos e delicados, perfeitos para presentear.</p><a href="#gifts">Confira aqui opções</a></div><div class="slides"><img src="img/ban-natal-1.jpg" alt="Gifts de Natal" class=on><img src="img/ban-natal-2.jpg" alt="Gifts de Natal"><img src="img/ban-natal-3.jpg" alt="Gifts de Natal"></div></div>
 </section>
 <section id="novas" class="nov">
   <div class="head"><div><h2>Novidades da semana</h2><p class="note" style="margin:4px 0 0">As peças que acabaram de chegar na loja.</p></div><a class="cta" href="#novidades">Ver só as novidades</a></div>
@@ -384,6 +385,7 @@ $("cad").addEventListener("submit",e=>{e.preventDefault();cad={};for(const k of[
 $("send").addEventListener("click",()=>{if(!cad){location.hash="cadastro";$("c-nome").focus();return}if(!totals().q){toast("Escolha pelo menos uma peça");return}
   const a=document.createElement("a");track("pedido",{nome:cad.nome,whatsapp:cad.zap,itens:Object.keys(bag).filter(find).map(k=>{const f=find(k);return bag[k]+"x "+f.p.n+(f.o?" ("+f.o+")":"")+(f.ref?" "+f.ref:"")}).join("; "),total:totals().t});a.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg())}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(msg());toast("Pedido copiado")}catch(e){toast("Não deu para copiar aqui")}});
+setInterval(()=>document.querySelectorAll(".ban .slides").forEach(s=>{const i=[...s.children],k=i.findIndex(x=>x.classList.contains("on"));i[k].classList.remove("on");i[(k+1)%i.length].classList.add("on")}),4000);
 addEventListener("hashchange",view);
 addEventListener("claude:export",e=>e.detail.setRows("#grid",P.map(p=>({"Peça":p.n,"Categoria":p.c,"Detalhes":p.meta||"","Preço":brl(p.p),"Pontos":Math.floor(p.p)}))));
 document.addEventListener("scroll",e=>{const el=e.target;if(!el.classList||!el.classList.contains("gal"))return;const i=Math.round(el.scrollLeft/el.clientWidth);el.parentNode.querySelectorAll(".dots button").forEach((b,j)=>b.classList.toggle("on",j===i))},true);
