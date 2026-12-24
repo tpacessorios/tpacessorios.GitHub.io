@@ -118,6 +118,13 @@ footer img{height:46px}
 .ban.light{background:var(--paper,#fff);color:var(--ink,#111);border:1px solid currentColor}.ban.light a{border-color:currentColor;color:inherit}.ban.light a:hover{background:#111;color:#fff}
 .ban .slides{position:relative;min-height:260px}.ban .slides img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}.ban .slides img.on{opacity:1}
 @media(max-width:760px){.bans{grid-template-columns:1fr}.ban .slides{min-height:240px}.ban{min-height:220px}.ban img{min-height:220px}}
+.sm{display:none}.acc{display:grid;grid-template-columns:1fr 1fr;gap:18px}.acc .box h3{font-size:26px;margin-bottom:10px}
+.acc form{display:grid;gap:10px}.acc label{display:grid;gap:4px;font-size:14px}
+.acc input{min-height:46px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;border-radius:0}
+.acc .err{color:#a40000;font-size:14px;min-height:1em;margin:0}.acc .lnk{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font:inherit;color:inherit;justify-self:start}
+.saldo{font-family:"Cormorant Garamond",Georgia,serif;font-size:64px;line-height:1}.bar{height:6px;background:var(--line);margin:12px 0 6px}.bar i{display:block;height:100%;background:currentColor}
+.ext{width:100%;border-collapse:collapse;font-size:14px}.ext td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}.ext td:last-child{text-align:right;white-space:nowrap}
+@media(max-width:760px){.lg{display:none}.sm{display:inline}nav a{padding:10px 6px}.acc{grid-template-columns:1fr}.saldo{font-size:52px}}
 @media(max-width:760px){.hero .wrap,.cart{grid-template-columns:1fr}form.cad{grid-template-columns:1fr}.brand span{display:none}nav a{padding:10px 8px;font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -125,7 +132,7 @@ footer img{height:46px}
 <body>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="#vitrine"><img class="logo-l" src="img/mono-preto.png" alt="T.P"><img class="logo-d" src="img/mono-branco.png" alt="T.P"><span>TATI PINHEIRO<br>ACESSÓRIOS</span></a>
-  <nav><a href="#vitrine" data-v="vitrine">Vitrine</a><a href="#pontos" data-v="pontos">Pontos e brindes</a><a href="#sacolinha" data-v="sacolinha" class="bag">Sacolinha <b id="cnt">0</b></a></nav>
+  <nav><a href="#vitrine" data-v="vitrine">Vitrine</a><a href="#pontos" data-v="pontos">Pontos<span class="lg"> e brindes</span></a><a href="#conta" data-v="conta"><span class="lg">Minha c</span><span class="sm">C</span>onta</a><a href="#sacolinha" data-v="sacolinha" class="bag">Sacolinha <b id="cnt">0</b></a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -183,8 +190,13 @@ footer img{height:46px}
   </div>
 </section>
 
+<section id="v-conta" hidden>
+  <div class="head"><h2>Minha conta</h2></div>
+  <div id="acc"></div>
+</section>
+
 <section id="cadastro">
-  <div class="head"><h2>Pré-cadastro</h2></div>
+  <div class="head"><h2 id="cadtit">Pré-cadastro</h2></div>
   <form class="cad" id="cad">
     <label>Nome completo<input id="c-nome" required autocomplete="name"></label>
     <label>WhatsApp<input id="c-zap" required inputmode="tel" placeholder="(84) 9 0000-0000" autocomplete="tel"></label>
@@ -193,6 +205,8 @@ footer img{height:46px}
     <label>Instagram<input id="c-insta" placeholder="@seuperfil"></label>
     <label>Prefere<select id="c-pref"><option value="">Escolha</option><option>Dourado</option><option>Prateado</option><option>Os dois</option></select></label>
     <label class="full">Como conheceu a loja<select id="c-como"><option value="">Escolha</option><option>Instagram</option><option>Indicação de amiga</option><option>Passando na loja</option><option>Live</option><option>Grupo do WhatsApp</option></select></label>
+    <label class="acc-only" hidden>Crie uma senha<input id="c-senha" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></label>
+    <label class="acc-only" hidden>Repita a senha<input id="c-senha2" type="password" minlength="6" autocomplete="new-password"></label>
     <label class="full" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="c-aceite" required style="min-height:auto;width:20px;height:20px;margin-top:3px"><span>Li e aceito a <a href="privacidade.html" style="color:inherit">política de privacidade e os termos de uso</a>.</span></label>
     <div class="full"><button class="cta fill" type="submit">Salvar meu cadastro</button></div>
   </form>
@@ -313,6 +327,40 @@ const find=k=>{const[id,o]=k.split("|");const p=P.find(x=>x.id===id);if(!p)retur
 
 const SEL={"Você merece brilhar":{h:"brilhar",ids:["earcuff-coracao-sd","earcuff-dourado-sd","earcuff-spike","earcuff-butterfly","brinco-verde-strass","brinco-strass-fume","brinco-longo-strass","brinco-sd-perolas","brinco-flor-dupla-branca","brinco-gota-pedra-vermelha","brinco-geometrico","earhook-franja"]},
 "Gifts de Natal":{h:"gifts",ids:["brinco-espiral-dourado","brinco-espiral-prata","brinco-dourado-tramado","brinco-oval-rose","brinco-gota-dourada","brinco-redemoinho","brinco-prata-texturizado","brinco-concha","brinco-perolado","brinco-perola-gota","brinco-perola-argola","brinco-flor-sd"]}};
+
+// Minha conta: login da cliente (WhatsApp + senha) e pontos guardados na Planilha da loja.
+const ACC=!!LOG_URL;let tok=store.get("tp-tok",null),conta=null,accMode="entrar";
+async function api(acao,d){const r=await fetch(LOG_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({acao,...d})});return r.json()}
+function sairConta(){if(tok)api("sair",{token:tok}).catch(()=>{});tok=null;conta=null;store.set("tp-tok",null);renderConta();hero()}
+async function carregar(){if(!tok)return;try{const r=await api("minha_conta",{token:tok});if(r.ok){conta=r}else if(r.sair){tok=null;store.set("tp-tok",null)}}catch(e){}renderConta();hero()}
+function entrou(r,zap){tok=r.token;store.set("tp-tok",tok);if(!cad||cad.zap!==zap){cad={...(cad||{}),nome:r.nome,zap};store.set("tp-cad",cad)}conta=null;all();carregar();location.hash="conta"}
+function renderConta(){const el=$("acc");if(!el)return;
+  if(!ACC){el.innerHTML=`<div class="box"><p>Em breve você vai entrar aqui com o seu WhatsApp e uma senha para ver os seus pontos, o extrato e os seus pedidos.</p><p class="note">Por enquanto, os pontos são conferidos com a loja pelo WhatsApp.</p><a class="cta fill" href="#cadastro">Fazer meu pré-cadastro</a></div>`;return}
+  if(tok&&!conta){el.innerHTML=`<div class="box"><p>Carregando a sua conta…</p></div>`;return}
+  if(conta){const nx=R.find(x=>x.pts>conta.saldo),pr=nx?Math.min(100,Math.round(conta.saldo/nx.pts*100)):100;
+    el.innerHTML=`<div class="acc"><div class="box"><p style="margin:0">Olá, ${esc(conta.nome.split(" ")[0])}! Seus pontos:</p><div class="saldo">${conta.saldo}</div>
+      ${nx?`<div class="bar"><i style="width:${pr}%"></i></div><p class="note" style="margin:0">Faltam <b>${nx.pts-conta.saldo}</b> pontos para: ${esc(nx.n)}</p>`:`<p class="note">Você já pode resgatar qualquer brinde. Fale com a loja!</p>`}
+      ${R.filter(x=>x.pts<=conta.saldo).length?`<p style="margin:14px 0 6px"><b>Você já pode resgatar:</b></p><ul style="margin:0;padding-left:18px">${R.filter(x=>x.pts<=conta.saldo).map(x=>`<li>${esc(x.n)} (${x.pts} pontos)</li>`).join("")}</ul><a class="cta" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/${ZAP}?text=${encodeURIComponent("Olá! Quero resgatar um brinde com os meus pontos. Tenho "+conta.saldo+" pontos.")}">Pedir resgate pelo WhatsApp</a>`:""}
+      <p class="note" style="margin-top:14px">Pontos valem 12 meses. Compras na loja entram quando a vendedora lança no sistema.</p>
+      <button class="lnk" id="sair">Sair da conta</button></div>
+      <div class="box"><h3>Extrato de pontos</h3>${conta.extrato.length?`<table class="ext">${conta.extrato.map(x=>`<tr><td>${esc(x.data)}</td><td>${esc(x.desc)}${x.valor?`<br><span class="note">${brl(x.valor)}</span>`:""}</td><td>${x.pontos>0?"+":""}${x.pontos}</td></tr>`).join("")}</table>`:`<p class="note">Ainda sem movimentos.</p>`}
+      <h3 style="margin-top:22px">Meus pedidos</h3>${conta.pedidos.length?`<table class="ext">${conta.pedidos.map(x=>`<tr><td>${esc(x.data)}</td><td>${esc(x.itens)}<br><span class="note">${esc(x.status)}</span></td><td>${x.total?brl(x.total):""}</td></tr>`).join("")}</table>`:`<p class="note">Os pedidos que você enviar pelo catálogo aparecem aqui.</p>`}</div></div>`;
+    $("sair").onclick=sairConta;return}
+  const nova=accMode==="nova";
+  el.innerHTML=`<div class="acc"><div class="box"><h3>${nova?"Criar senha nova":"Entrar"}</h3>
+    <form id="fent"><label>WhatsApp com DDD<input id="l-zap" required inputmode="tel" autocomplete="tel" placeholder="(84) 9 0000-0000" value="${esc(cad?.zap||"")}"></label>
+    ${nova?`<label>Código enviado pela loja<input id="l-cod" required inputmode="numeric" autocomplete="one-time-code"></label><label>Nova senha<input id="l-sen" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></label>`
+      :`<label>Senha<input id="l-sen" type="password" required autocomplete="current-password"></label>`}
+    <p class="err" id="l-err"></p><button class="cta fill" type="submit">${nova?"Salvar senha e entrar":"Entrar"}</button>
+    <button class="lnk" type="button" id="l-alt">${nova?"Voltar para entrar":"Esqueci minha senha / já sou cliente da loja"}</button>
+    ${nova?`<p class="note" style="margin:0">Peça o código à loja: <a target="_blank" rel="noopener" href="https://wa.me/${ZAP}?text=${encodeURIComponent("Olá! Quero o código para criar a senha da minha conta no catálogo.")}">chamar no WhatsApp</a>.</p>`:""}</form></div>
+    <div class="box"><h3>Ainda não tem conta?</h3><p>Crie a sua em um minuto, ganhe ${BONUS} pontos de boas-vindas e acompanhe tudo por aqui.</p><a class="cta fill" href="#cadastro">Criar minha conta</a></div></div>`;
+  $("l-alt").onclick=()=>{accMode=nova?"entrar":"nova";renderConta()};
+  $("fent").onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector("[type=submit]"),zap=$("l-zap").value.trim();b.disabled=true;$("l-err").textContent="";
+    try{const r=nova?await api("nova_senha",{whatsapp:zap,codigo:$("l-cod").value,senha:$("l-sen").value}):await api("entrar",{whatsapp:zap,senha:$("l-sen").value});
+      if(r.ok){accMode="entrar";entrou(r,zap);toast("Bem-vinda!")}else{$("l-err").textContent=r.erro||"Não deu certo. Tente de novo.";if(r.semSenha){accMode="nova";renderConta();$("l-err").textContent=r.erro}}}
+    catch(er){$("l-err").textContent="Sem conexão. Tente de novo."}b.disabled=false}
+}
 function chips(){
   $("chips").innerHTML=["Todas","Novidades",...Object.keys(SEL),...CATS].map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
   $("subs").hidden=true;
@@ -352,6 +400,9 @@ function rewards(){
   $("rew").innerHTML=R.map(r=>`<div class="r"><div class="n">${r.pts}<small>pontos</small></div><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p>${cad?`<div class="meter"><i style="width:${Math.min(100,have/r.pts*100)}%"></i></div><p style="margin-top:6px;font-size:13px">Faltam ${Math.max(0,r.pts-have)} pontos</p>`:""}</div>`).join("");
 }
 function hero(){
+  if(ACC){$("hcad").textContent=tok?"Ver meus pontos":"Criar minha conta";$("hcad").href=tok?"#conta":"#cadastro";$("hcad").hidden=!!conta;$("hpts").hidden=!conta;
+    if(conta){$("hname").textContent=conta.nome.split(" ")[0];$("hval").textContent=conta.saldo;$("hpts").firstElementChild.lastChild.textContent=". Seus pontos:"}
+    $("needcad").hidden=!!cad;$("cadastro").hidden=!!tok;return}
   $("hpts").hidden=!cad;$("hcad").hidden=!!cad;
   if(cad){$("hname").textContent=cad.nome.split(" ")[0];
     $("cadok").hidden=false;$("cadok").textContent=`Cadastro salvo, ${cad.nome.split(" ")[0]}. Seus ${BONUS} pontos de boas-vindas entram quando a loja confirmar o cadastro.`;
@@ -367,10 +418,11 @@ function msg(){
    "Meu pré-cadastro:",`Nome: ${cad?.nome||""}`,`WhatsApp: ${cad?.zap||""}`,`Aniversário: ${cad?.niver?cad.niver.split("-").reverse().join("/"):""}`,`Cidade: ${cad?.cidade||""}`,`Instagram: ${cad?.insta||""}`,`Prefere: ${cad?.pref||""}`,`Conheceu por: ${cad?.como||""}`].join("\n");
 }
 const ZAP="5584996354330"; // número da loja com DDD, só dígitos, ex.: 5584900000000
-function view(){let v=(location.hash||"#vitrine").slice(1);const sk=Object.keys(SEL).find(k=>SEL[k].h===v);if(sk){cat=sk;q="";if($("q"))$("q").value="";chips();grid();v="vitrine";requestAnimationFrame(()=>$("v-vitrine").scrollIntoView())}if(v==="novidades"){cat="Novidades";sub="Todos";chips();grid();v="vitrine";requestAnimationFrame(()=>$("v-vitrine").scrollIntoView())}const t=["vitrine","pontos","sacolinha"].includes(v)?v:null;
+function view(){let v=(location.hash||"#vitrine").slice(1);const sk=Object.keys(SEL).find(k=>SEL[k].h===v);if(sk){cat=sk;q="";if($("q"))$("q").value="";chips();grid();v="vitrine";requestAnimationFrame(()=>$("v-vitrine").scrollIntoView())}if(v==="novidades"){cat="Novidades";sub="Todos";chips();grid();v="vitrine";requestAnimationFrame(()=>$("v-vitrine").scrollIntoView())}const t=["vitrine","pontos","sacolinha","conta"].includes(v)?v:null;if(v==="conta")renderConta();
   if(!t){if(v==="cadastro")return;}
-  const cur=t||"vitrine";for(const s of["vitrine","pontos","sacolinha"])$("v-"+s).hidden=s!==cur;
+  const cur=t||"vitrine";for(const s of["vitrine","pontos","sacolinha","conta"])$("v-"+s).hidden=s!==cur;
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===cur));
+  if(t&&t!=="vitrine")requestAnimationFrame(()=>$("v-"+t).scrollIntoView());
 }
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;sub="Todos";q="";$("q").value="";chips();grid();watch();track("categoria",{categoria:cat});return}
@@ -381,11 +433,21 @@ document.addEventListener("click",e=>{
   const qb=e.target.closest("[data-q]");if(qb){const id=qb.dataset.q;bag[id]=(bag[id]||0)+ +qb.dataset.d;if(bag[id]<=0)delete bag[id];store.set("tp-bag",bag);cart();grid();return}
 });
 let qt;$("q").addEventListener("input",e=>{q=e.target.value.trim();grid();watch();clearTimeout(qt);if(q.length>2)qt=setTimeout(()=>track("busca",{termo:q}),1500)});
-$("cad").addEventListener("submit",e=>{e.preventDefault();cad={};for(const k of["nome","zap","niver","cidade","insta","pref","como"])cad[k]=$("c-"+k).value.trim();store.set("tp-cad",cad);all();toast("Cadastro salvo");track("cadastro",{nome:cad.nome,whatsapp:cad.zap,aniversario:cad.niver,cidade:cad.cidade,instagram:cad.insta,preferencia:cad.pref,como_conheceu:cad.como})});
+$("cad").addEventListener("submit",async e=>{e.preventDefault();const nc={};for(const k of["nome","zap","niver","cidade","insta","pref","como"])nc[k]=$("c-"+k).value.trim();
+  if(!ACC){cad=nc;store.set("tp-cad",cad);all();toast("Cadastro salvo");track("cadastro",{nome:cad.nome,whatsapp:cad.zap,aniversario:cad.niver,cidade:cad.cidade,instagram:cad.insta,preferencia:cad.pref,como_conheceu:cad.como});return}
+  const s=$("c-senha").value,ok=$("cadok"),b=e.target.querySelector("[type=submit]");ok.hidden=false;
+  if(s.length<6){ok.textContent="A senha precisa ter pelo menos 6 caracteres.";return}
+  if(s!==$("c-senha2").value){ok.textContent="As duas senhas não estão iguais.";return}
+  b.disabled=true;ok.textContent="Criando a sua conta…";
+  try{const r=await api("criar_conta",{nome:nc.nome,whatsapp:nc.zap,aniversario:nc.niver,cidade:nc.cidade,instagram:nc.insta,preferencia:nc.pref,como_conheceu:nc.como,senha:s});
+    if(r.ok){cad=nc;store.set("tp-cad",cad);$("c-senha").value=$("c-senha2").value="";ok.hidden=true;entrou(r,nc.zap);toast(`Conta criada! +${BONUS} pontos`)}
+    else{ok.textContent=r.erro||"Não deu certo. Tente de novo.";if(r.existe){accMode="entrar"}}}
+  catch(er){ok.textContent="Sem conexão. Tente de novo."}b.disabled=false});
 $("send").addEventListener("click",()=>{if(!cad){location.hash="cadastro";$("c-nome").focus();return}if(!totals().q){toast("Escolha pelo menos uma peça");return}
   const a=document.createElement("a");track("pedido",{nome:cad.nome,whatsapp:cad.zap,itens:Object.keys(bag).filter(find).map(k=>{const f=find(k);return bag[k]+"x "+f.p.n+(f.o?" ("+f.o+")":"")+(f.ref?" "+f.ref:"")}).join("; "),total:totals().t});a.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg())}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(msg());toast("Pedido copiado")}catch(e){toast("Não deu para copiar aqui")}});
 setInterval(()=>document.querySelectorAll(".ban .slides").forEach(s=>{const i=[...s.children],k=i.findIndex(x=>x.classList.contains("on"));i[k].classList.remove("on");i[(k+1)%i.length].classList.add("on")}),4000);
+if(ACC){document.querySelectorAll(".acc-only").forEach(x=>x.hidden=false);$("c-senha").required=$("c-senha2").required=true;$("cadtit").textContent="Criar minha conta";$("cad").querySelector("[type=submit]").textContent="Criar minha conta";$("needcad").textContent="Antes de enviar, crie a sua conta ou entre em Minha conta.";carregar()}
 addEventListener("hashchange",view);
 addEventListener("claude:export",e=>e.detail.setRows("#grid",P.map(p=>({"Peça":p.n,"Categoria":p.c,"Detalhes":p.meta||"","Preço":brl(p.p),"Pontos":Math.floor(p.p)}))));
 document.addEventListener("scroll",e=>{const el=e.target;if(!el.classList||!el.classList.contains("gal"))return;const i=Math.round(el.scrollLeft/el.clientWidth);el.parentNode.querySelectorAll(".dots button").forEach((b,j)=>b.classList.toggle("on",j===i))},true);
