@@ -125,12 +125,17 @@ footer img{height:46px}
 .acc .err{color:#a40000;font-size:14px;min-height:1em;margin:0}.acc .lnk{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font:inherit;color:inherit;justify-self:start}
 .saldo{font-family:"Cormorant Garamond",Georgia,serif;font-size:64px;line-height:1}.bar{height:6px;background:var(--line);margin:12px 0 6px}.bar i{display:block;height:100%;background:currentColor}
 .ext{width:100%;border-collapse:collapse;font-size:14px}.ext td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}.ext td:last-child{text-align:right;white-space:nowrap}
+.pz{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px}
+.pz[hidden]{display:none}.pz .in{background:var(--bg);width:min(440px,100%);padding:16px 16px 20px;position:relative}
+.pz .x{position:absolute;top:6px;right:8px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:inherit;z-index:2}
+.pz .p{border:0}.pz .all{display:block;text-align:center;margin-top:14px}
 @media(max-width:760px){.lg{display:none}.sm{display:inline}nav a{padding:10px 6px}.acc{grid-template-columns:1fr}.saldo{font-size:52px}}
 @media(max-width:760px){.hero .wrap,.cart{grid-template-columns:1fr}form.cad{grid-template-columns:1fr}.brand span{display:none}nav a{padding:10px 8px;font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="pz" id="pz" hidden role="dialog" aria-modal="true"><div class="in"><button class="x" id="pzx" aria-label="Fechar">×</button><div id="pzc"></div><a class="cta all" href="#vitrine" id="pzall">Ver todo o catálogo</a></div></div>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="#vitrine"><img class="logo-l" src="img/mono-preto.png" alt="T.P"><img class="logo-d" src="img/mono-branco.png" alt="T.P"><span>TATI PINHEIRO<br>ACESSÓRIOS</span></a>
   <nav><a href="#vitrine" data-v="vitrine">Vitrine</a><a href="#pontos" data-v="pontos">Pontos<span class="lg"> e brindes</span></a><a href="#conta" data-v="conta"><span class="lg">Minha c</span><span class="sm">C</span>onta</a><a href="#sacolinha" data-v="sacolinha" class="bag">Sacolinha <b id="cnt">0</b></a></nav>
@@ -330,7 +335,7 @@ const BONUS=50;
 // Registro de acessos, buscas, cadastros e pedidos (Planilha Google). Fica ativo quando LOG_URL tiver o endereço do Apps Script.
 const LOG_URL="";
 const sid=(()=>{try{let s=sessionStorage.getItem("tp-sid");if(!s){s=Math.random().toString(36).slice(2,10);sessionStorage.setItem("tp-sid",s)}return s}catch(e){return""}})();
-function track(tipo,dados){if(!LOG_URL)return;try{const ua=navigator.userAgent||"",ref=new URLSearchParams(location.search).get("origem")||(/Instagram/i.test(ua)?"instagram":/FBAN|FBAV/i.test(ua)?"facebook":"")||document.referrer||"";fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({tipo,sessao:sid,origem:ref,...dados})})}catch(e){}}
+function track(tipo,dados){if(!LOG_URL)return;try{const ua=navigator.userAgent||"",qs=new URLSearchParams(location.search),ref=qs.get("origem")||(qs.get("p")?"etiqueta":"")||(/Instagram/i.test(ua)?"instagram":/FBAN|FBAV/i.test(ua)?"facebook":"")||document.referrer||"";fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({tipo,sessao:sid,origem:ref,...dados})})}catch(e){}}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -475,7 +480,19 @@ if(ACC){document.querySelectorAll(".acc-only").forEach(x=>x.hidden=false);$("c-s
 addEventListener("hashchange",view);
 addEventListener("claude:export",e=>e.detail.setRows("#grid",P.map(p=>({"Peça":p.n,"Categoria":p.c,"Detalhes":p.meta||"","Preço":brl(p.p),"Pontos":Math.floor(p.p)}))));
 document.addEventListener("scroll",e=>{const el=e.target;if(!el.classList||!el.classList.contains("gal"))return;const i=Math.round(el.scrollLeft/el.clientWidth);el.parentNode.querySelectorAll(".dots button").forEach((b,j)=>b.classList.toggle("on",j===i))},true);
+// Link curto de cada peça (QR Code da etiqueta): ?p=TP0076
+let pzId=null,pzRef="";
+const acharRef=r=>{r=String(r||"").toUpperCase().replace(/[^A-Z0-9]/g,"");for(const p of P){if((p.ref||"").toUpperCase()===r)return{p};const o=(p.opcoes||[]).find(x=>(x[2]||"").toUpperCase()===r);if(o)return{p,o:o[0]}}return null};
+function renderPz(){if(!pzId&&!pzRef)return;const p=pzId&&P.find(x=>x.id===pzId);
+  $("pzc").innerHTML=p?card(p):`<h3 style="font-size:24px;margin:8px 30px 8px 0">Essa peça ainda não está no catálogo on-line</h3><p>Código ${esc(pzRef)}. Chame a loja que a gente te passa foto e valor.</p><a class="cta fill" target="_blank" rel="noopener" href="https://wa.me/${ZAP}?text=${encodeURIComponent("Olá! Quero saber da peça "+pzRef)}">Chamar no WhatsApp</a>`;$("pz").hidden=false}
+function abrirPeca(r){const f=acharRef(r);pzRef=String(r||"").toUpperCase();pzId=f?f.p.id:null;if(f&&f.o)pick[f.p.id]=f.o;renderPz();
+  if(f){track("visualizacao",{produto:f.p.n+(f.o?" ("+f.o+")":""),ref:pzRef,categoria:f.p.c});requestAnimationFrame(()=>{const i=f.o?f.p.fotos.indexOf(f.p.opcoes.find(x=>x[0]===f.o)[1]):0,el=$("g-"+f.p.id);if(el&&i>0){el.style.scrollSnapType="none";el.scrollLeft=el.clientWidth*i;requestAnimationFrame(()=>el.style.scrollSnapType="")}})}}
+function fecharPz(){pzId=null;pzRef="";$("pz").hidden=true;try{const u=new URL(location.href);u.searchParams.delete("p");history.replaceState(null,"",u)}catch(e){}}
+$("pzx").onclick=fecharPz;$("pzall").onclick=()=>fecharPz();$("pz").addEventListener("click",e=>{if(e.target.id==="pz")fecharPz()});
+{const _g=grid;grid=function(){_g();if(!$("pz").hidden)renderPz()}}
+
 all();view();
+if(new URLSearchParams(location.search).get("p"))abrirPeca(new URLSearchParams(location.search).get("p"));
 // Acesso com cidade aproximada (pelo provedor de internet, sem guardar o IP)
 if(LOG_URL){const pg=location.hash||"#vitrine";let feito=false;const ir=(g)=>{if(feito)return;feito=true;track("acesso",{pagina:pg,cidade:g&&g.city||"",estado:g&&g.region||""})};
   fetch("https://get.geojs.io/v1/ip/geo.json").then(r=>r.json()).then(ir).catch(()=>ir());setTimeout(()=>ir(),3000)}
