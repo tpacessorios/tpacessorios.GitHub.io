@@ -148,7 +148,7 @@ footer img{height:46px}
 <main class="wrap">
 <section class="bans" id="banners">
   <div class="ban"><div class="tx"><small>Coleção de fim de ano</small><h3>Você merece brilhar</h3><p>Brincos escolhidos a dedo para as festas e a virada.</p><a href="#brilhar">Confira sugestões</a></div><div class="slides"><img src="img/ban-brilhar-1.jpg" alt="Coleção de fim de ano" class=on><img src="img/ban-brilhar-2.jpg" alt="Coleção de fim de ano"><img src="img/ban-brilhar-3.jpg" alt="Coleção de fim de ano"><img src="img/ban-brilhar-4.jpg" alt="Coleção de fim de ano"></div></div>
-  <div class="ban light"><div class="tx"><small>Natal TP</small><h3>Já escolheu seus gifts de Natal?</h3><p>Brincos pequenos e delicados, perfeitos para presentear.</p><a href="#gifts">Confira aqui opções</a></div><div class="slides"><img src="img/ban-natal-sacolas.jpg" alt="Gifts de Natal" class=on><img src="img/ban-natal-2.jpg" alt="Gifts de Natal"><img src="img/ban-natal-3.jpg" alt="Gifts de Natal"></div></div>
+  <div class="ban light"><div class="tx"><small>Réveillon TP</small><h3>Looks para a virada</h3><p>Branco, dourado e pérolas para começar 2027 brilhando.</p><a href="#virada">Monte seu look</a></div><div class="slides"><img src="img/clutch-perolada.jpg" alt="Looks para a virada" class=on><img src="img/brinco-broche-perolado.jpg" alt="Looks para a virada"><img src="img/choker-torcido-perola-sd.jpg" alt="Looks para a virada"><img src="img/ban-natal-sacolas.jpg" alt="Looks para a virada"></div></div>
 </section>
 <section id="novas" class="nov">
   <div class="head"><div><h2>Novidades da semana</h2><p class="note" style="margin:4px 0 0">As peças que acabaram de chegar na loja.</p></div><a class="cta" href="#novidades">Ver só as novidades</a></div>
@@ -338,7 +338,7 @@ const key=p=>p.opcoes?p.id+"|"+(pick[p.id]||p.opcoes[0][0]):p.id;
 const find=k=>{const[id,o]=k.split("|");const p=P.find(x=>x.id===id);if(!p)return null;const op=o&&p.opcoes.find(x=>x[0]===o)||[];return{p,o,foto:o?op[1]:p.fotos[0],ref:op[2]||p.ref||""}};
 
 const SEL={"Você merece brilhar":{h:"brilhar",ids:["brinco-broche-perolado","brinco-micro-cristais-prata","brinco-retangular-preto","brinco-organico-preto","earcuff-coracao-sd","earcuff-dourado-sd","earcuff-spike","earcuff-butterfly","brinco-verde-strass","brinco-strass-fume","brinco-longo-strass","brinco-sd-perolas","brinco-flor-dupla-branca","brinco-gota-pedra-vermelha","brinco-geometrico","earhook-franja"]},
-"Gifts de Natal":{h:"gifts",ids:["brinco-espiral-dourado","brinco-espiral-prata","brinco-dourado-tramado","brinco-oval-rose","brinco-gota-dourada","brinco-redemoinho","brinco-prata-texturizado","brinco-concha","brinco-perolado","brinco-perola-gota","brinco-perola-argola","brinco-flor-sd"]}};
+"Looks para a virada":{h:"virada",ids:["brinco-broche-perolado","brinco-sd-perolas","brinco-perolas-duplas","brinco-perolado","brinco-perola-gota","brinco-perola-argola","brinco-flor-sd","brinco-duo-cristal","earcuff-dourado-sd","choker-torcido-perola-sd","colar-perolas-medalha","conj-organico","bracelete-broche-perolado","anel-4-cristais","clutch-perolada","mb-offwhite","bolsa-veludo-perolas"]}};
 
 // Minha conta: login da cliente (WhatsApp + senha) e pontos guardados na Planilha da loja.
 const ACC=!!LOG_URL;let tok=store.get("tp-tok",null),conta=null,accMode="entrar";
@@ -430,7 +430,7 @@ function msg(){
    "Meu pré-cadastro:",`Nome: ${cad?.nome||""}`,`WhatsApp: ${cad?.zap||""}`,`Aniversário: ${cad?.niver?cad.niver.split("-").reverse().join("/"):""}`,`Cidade: ${cad?.cidade||""}`,`Instagram: ${cad?.insta||""}`,`Prefere: ${cad?.pref||""}`,`Conheceu por: ${cad?.como||""}`].join("\n");
 }
 const ZAP="5584996354330"; // número da loja com DDD, só dígitos, ex.: 5584900000000
-function view(){let v=(location.hash||"#vitrine").slice(1);const sk=Object.keys(SEL).find(k=>SEL[k].h===v);if(sk){cat=sk;q="";if($("q"))$("q").value="";chips();grid();v="vitrine";requestAnimationFrame(()=>$("v-vitrine").scrollIntoView())}if(v==="novidades"){cat="Novidades";sub="Todos";chips();grid();v="vitrine";requestAnimationFrame(()=>$("v-vitrine").scrollIntoView())}const t=["vitrine","pontos","sacolinha","conta"].includes(v)?v:null;if(v==="conta")renderConta();
+function view(){let v=(location.hash||"#vitrine").slice(1);if(v==="gifts")v="virada";const sk=Object.keys(SEL).find(k=>SEL[k].h===v);if(sk){cat=sk;q="";if($("q"))$("q").value="";chips();grid();v="vitrine";requestAnimationFrame(()=>$("v-vitrine").scrollIntoView())}if(v==="novidades"){cat="Novidades";sub="Todos";chips();grid();v="vitrine";requestAnimationFrame(()=>$("v-vitrine").scrollIntoView())}const t=["vitrine","pontos","sacolinha","conta"].includes(v)?v:null;if(v==="conta")renderConta();
   if(!t){if(v==="cadastro")return;}
   const cur=t||"vitrine";for(const s of["vitrine","pontos","sacolinha","conta"])$("v-"+s).hidden=s!==cur;
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===cur));
