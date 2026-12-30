@@ -98,6 +98,7 @@ section{padding:34px 0}
 form.cad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 form.cad label{display:grid;gap:4px;font-size:14px}
 form.cad .full{grid-column:1/-1}
+.fech{margin:14px 0 4px;display:grid;gap:12px}.fech fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}.fech legend{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.fech .op{display:flex;gap:8px;flex-wrap:wrap}.fech .op label{flex:1;min-width:90px;border:1px solid var(--line);padding:10px 8px;text-align:center;cursor:pointer;font-size:14px}.fech .op input{position:absolute;opacity:0;pointer-events:none}.fech .op label:has(input:checked){background:var(--inv);color:var(--invink);border-color:var(--inv)}.fech .end{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fech .end label{display:grid;gap:3px;font-size:13px}.fech .end .full{grid-column:1/-1}.fech .end input{min-height:42px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:0 10px;font-size:16px;border-radius:0}.fech .err{color:#b00020;font-size:13px;margin:0}
 form.cad input,form.cad select{min-height:46px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;border-radius:0}
 .ok{background:var(--card);padding:14px 16px;margin-top:12px;font-size:14.5px}
 .empty{padding:30px 0;color:var(--soft)}
@@ -187,7 +188,22 @@ footer img{height:46px}
       <div class="t"><span>Peças</span><span id="sq">0</span></div>
       <div class="t"><span>Total</span><span class="big" id="st">R$ 0,00</span></div>
       <div class="t"><span>Pontos que você ganha</span><b id="sp">0</b></div>
-      <p class="note" style="margin-top:4px">Pagamento combinado com a loja: Pix, dinheiro ou cartão em até 4x sem juros. Outras condições a combinar.</p>
+      <div class="fech" id="fech">
+        <fieldset><legend>Como quer receber</legend><div class="op"><label><input type="radio" name="ent" value="Retirada na loja" checked>Retirar na loja</label><label><input type="radio" name="ent" value="Envio">Envio</label></div></fieldset>
+        <div class="end" id="end" hidden>
+          <label>CEP<input id="e-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></label>
+          <label>CPF<input id="e-cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"></label>
+          <label class="full">Rua<input id="e-rua" autocomplete="address-line1"></label>
+          <label>Número<input id="e-num"></label>
+          <label>Complemento<input id="e-comp" placeholder="Opcional"></label>
+          <label>Bairro<input id="e-bairro"></label>
+          <label>Cidade / UF<input id="e-cid" autocomplete="address-level2" placeholder="Apodi/RN"></label>
+          <p class="note full" style="margin:0">Frete e prazo são combinados com a loja pelo WhatsApp.</p>
+        </div>
+        <fieldset><legend>Como prefere pagar</legend><div class="op"><label><input type="radio" name="pag" value="Pix">Pix</label><label><input type="radio" name="pag" value="Cartão">Cartão</label><label><input type="radio" name="pag" value="Dinheiro">Dinheiro</label></div></fieldset>
+        <p class="note" style="margin:0">Cartão em até 4x sem juros. O pagamento é combinado com a loja; o site não cobra nada.</p>
+        <p class="err" id="ferr" hidden></p>
+      </div>
       <button class="cta fill" style="width:100%;margin-top:10px" id="send">Enviar pedido pelo WhatsApp</button>
       <button class="cta" style="width:100%;margin-top:8px" id="copy">Copiar pedido</button>
       <p class="note" id="needcad" hidden>Antes de enviar, faça o pré-cadastro logo abaixo.</p>
@@ -393,6 +409,7 @@ function sairConta(){if(tok)api("sair",{token:tok}).catch(()=>{});tok=null;conta
 async function carregar(){if(!tok)return;try{const r=await api("minha_conta",{token:tok});if(r.ok){conta=r;if(Array.isArray(r.favoritos)){const u=[...new Set([...r.favoritos,...fav])].filter(id=>P.some(x=>x.id===id));if(u.length!==r.favoritos.length)api("favoritos",{token:tok,ids:u}).catch(()=>{});fav=u;store.set("tp-fav",fav);chips();grid()}}else if(r.sair){tok=null;store.set("tp-tok",null)}}catch(e){}renderConta();hero()}
 function entrou(r,zap){tok=r.token;store.set("tp-tok",tok);if(!cad||cad.zap!==zap){cad={...(cad||{}),nome:r.nome,zap};store.set("tp-cad",cad)}conta=null;all();carregar();location.hash="conta"}
 function renderConta(){const el=$("acc");if(!el)return;
+  if(!ACC&&cad){el.innerHTML=`<div class="box"><p style="margin-top:0"><b>${esc(cad.nome)}</b></p><p class="note" style="margin:0 0 12px">WhatsApp ${esc(cad.zap)}${cad.cidade?" · "+esc(cad.cidade):""}${cad.niver?" · Aniversário "+cad.niver.split("-").reverse().slice(0,2).join("/"):""}</p><a class="cta fill" href="#cadastro">Ver e editar meu cadastro</a>${fav.length?`<p style="margin:16px 0 6px"><b>Meus favoritos</b></p><p class="note" style="margin:0">${fav.length} peça${fav.length>1?"s":""} com ♥︎. <a href="#vitrine" data-c="Favoritos">Ver favoritos</a></p>`:""}<p class="note" style="margin-top:16px">Em breve você vai entrar aqui com o seu WhatsApp e uma senha para ver os seus pontos e pedidos. Por enquanto, os pontos são conferidos com a loja pelo WhatsApp.</p></div>`;return}
   if(!ACC){el.innerHTML=`<div class="box"><p>Em breve você vai entrar aqui com o seu WhatsApp e uma senha para ver os seus pontos, o extrato e os seus pedidos.</p><p class="note">Por enquanto, os pontos são conferidos com a loja pelo WhatsApp.</p><a class="cta fill" href="#cadastro">Fazer meu pré-cadastro</a></div>`;return}
   if(tok&&!conta){el.innerHTML=`<div class="box"><p>Carregando a sua conta…</p></div>`;return}
   if(conta){const nx=R.find(x=>x.pts>conta.saldo),pr=nx?Math.min(100,Math.round(conta.saldo/nx.pts*100)):100;
@@ -462,7 +479,7 @@ function hero(){
   if(ACC){$("hcad").textContent=tok?"Ver meus pontos":"Criar minha conta";$("hcad").href=tok?"#conta":"#cadastro";$("hcad").hidden=!!conta;$("hpts").hidden=!conta;
     if(conta){$("hname").textContent=conta.nome.split(" ")[0];$("hval").textContent=conta.saldo;$("hpts").firstElementChild.lastChild.textContent=". Seus pontos:"}
     $("needcad").hidden=!!cad;$("cadastro").hidden=!!tok;return}
-  $("hpts").hidden=!cad;$("hcad").hidden=!!cad;
+  $("hpts").hidden=!cad;$("hcad").hidden=false;$("hcad").textContent=cad?"Ver e editar meu cadastro":"Fazer meu pré-cadastro";$("hcad").href="#cadastro";$("cadtit").textContent=cad?"Meu cadastro":"Pré-cadastro";
   if(cad){$("hname").textContent=cad.nome.split(" ")[0];
     $("cadok").hidden=false;$("cadok").textContent=`Cadastro salvo, ${cad.nome.split(" ")[0]}. Seus ${BONUS} pontos de boas-vindas entram quando a loja confirmar o cadastro.`;
     for(const k of["nome","zap","niver","cidade","insta","pref","como"])if(cad[k]&&!$("c-"+k).value)$("c-"+k).value=cad[k];}
@@ -470,10 +487,17 @@ function hero(){
 }
 function strip(){$("strip").innerHTML=P.filter(p=>p.tag==="Novidade").map(p=>`<a href="#novidades"><img src="${ph(p.fotos[0])}" alt="" loading="lazy"><b>${esc(p.n)}</b><span>${p.p?brl(p.p):"A consultar"}</span></a>`).join("")}
 function all(){strip();chips();grid();watch();cart();rewards();hero()}
+let ent=store.get("tp-ent",{ent:"Retirada na loja"});
+const dig=v=>String(v||"").replace(/\D/g,"");
+function cpfOk(c){c=dig(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(const n of[9,10]){let s=0;for(let i=0;i<n;i++)s+=+c[i]*(n+1-i);if((s*10%11)%10!==+c[n])return false}return true}
+function lerEnt(){const g=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||"";ent={ent:g("ent")||"Retirada na loja",pag:g("pag")};for(const k of["cep","cpf","rua","num","comp","bairro","cid"])ent[k]=$("e-"+k).value.trim();store.set("tp-ent",ent);$("end").hidden=ent.ent!=="Envio"}
+function fillEnt(){for(const n of["ent","pag"]){const r=document.querySelector(`input[name=${n}][value="${ent[n]}"]`);if(r)r.checked=true}for(const k of["cep","cpf","rua","num","comp","bairro","cid"])if(ent[k])$("e-"+k).value=ent[k];if(!ent.cid&&cad?.cidade)$("e-cid").value=cad.cidade;$("end").hidden=ent.ent!=="Envio"}
+function entErro(){lerEnt();if(!ent.pag)return"Escolha como prefere pagar.";if(ent.ent==="Envio"){if(dig(ent.cep).length!==8)return"Confira o CEP (8 números).";for(const[k,n]of[["rua","a rua"],["num","o número"],["bairro","o bairro"],["cid","a cidade"]])if(!ent[k])return`Preencha ${n} para o envio.`;if(!cpfOk(ent.cpf))return"Confira o CPF.";}return""}
+function entTxt(){const r=[`Entrega: ${ent.ent}`];if(ent.ent==="Envio")r.push(`Endereço: ${ent.rua}, ${ent.num}${ent.comp?" ("+ent.comp+")":""} · ${ent.bairro} · ${ent.cid} · CEP ${ent.cep}`,`CPF: ${ent.cpf}`);r.push(`Pagamento: ${ent.pag||"a combinar"}`);return r}
 function msg(){
   const{t}=totals();
   const l=Object.keys(bag).filter(find).map(k=>{const{p,o,ref}=find(k);return`• ${bag[k]}x ${p.n}${o?` (${p.op.toLowerCase()} ${o.toLowerCase()})`:""}${ref?` · Ref. ${ref}`:""}: ${p.p?brl(p.p*bag[k]):"valor a confirmar"}`});
-  return["Olá, TP Acessórios! 🖤","","Quero fazer este pedido pelo catálogo:","",...l,"",`Total: ${brl(t)}`,`Pontos: ${ptsFor(t)}`,"",
+  return["Olá, TP Acessórios! 🖤","","Quero fazer este pedido pelo catálogo:","",...l,"",`Total: ${brl(t)}`,`Pontos: ${ptsFor(t)}`,"",...entTxt(),"",
    "Meu pré-cadastro:",`Nome: ${cad?.nome||""}`,`WhatsApp: ${cad?.zap||""}`,`Aniversário: ${cad?.niver?cad.niver.split("-").reverse().join("/"):""}`,`Cidade: ${cad?.cidade||""}`,`Instagram: ${cad?.insta||""}`,`Prefere: ${cad?.pref||""}`,`Conheceu por: ${cad?.como||""}`].join("\n");
 }
 const ZAP="5584996354330"; // número da loja com DDD, só dígitos, ex.: 5584900000000
@@ -507,8 +531,12 @@ $("cad").addEventListener("submit",async e=>{e.preventDefault();const nc={};for(
     else{ok.textContent=r.erro||"Não deu certo. Tente de novo.";if(r.existe){accMode="entrar"}}}
   catch(er){ok.textContent="Sem conexão. Tente de novo."}b.disabled=false});
 $("send").addEventListener("click",()=>{if(!cad){location.hash="cadastro";$("c-nome").focus();return}if(!totals().q){toast("Escolha pelo menos uma peça");return}
-  const a=document.createElement("a");track("pedido",{nome:cad.nome,whatsapp:cad.zap,itens:Object.keys(bag).filter(find).map(k=>{const f=find(k);return bag[k]+"x "+f.p.n+(f.o?" ("+f.o+")":"")+(f.ref?" "+f.ref:"")}).join("; "),total:totals().t});a.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg())}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(msg());toast("Pedido copiado")}catch(e){toast("Não deu para copiar aqui")}});
+  {const er=entErro();$("ferr").hidden=!er;$("ferr").textContent=er;if(er){$("fech").scrollIntoView({block:"center"});return}}
+  const a=document.createElement("a");track("pedido",{nome:cad.nome,whatsapp:cad.zap,entrega:ent.ent,pagamento:ent.pag,cidade_envio:ent.ent==="Envio"?ent.cid:"",itens:Object.keys(bag).filter(find).map(k=>{const f=find(k);return bag[k]+"x "+f.p.n+(f.o?" ("+f.o+")":"")+(f.ref?" "+f.ref:"")}).join("; "),total:totals().t});a.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg())}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
+$("copy").addEventListener("click",async()=>{lerEnt();try{await navigator.clipboard.writeText(msg());toast("Pedido copiado")}catch(e){toast("Não deu para copiar aqui")}});
+$("fech").addEventListener("change",lerEnt);$("fech").addEventListener("input",e=>{const t=e.target;if(t.id==="e-cep"){const d=dig(t.value).slice(0,8);t.value=d.length>5?d.slice(0,5)+"-"+d.slice(5):d;if(d.length===8&&d!==t._c){t._c=d;fetch(`https://viacep.com.br/ws/${d}/json/`).then(r=>r.json()).then(j=>{if(j.erro)return;if(j.logradouro&&!$("e-rua").value)$("e-rua").value=j.logradouro;if(j.bairro&&!$("e-bairro").value)$("e-bairro").value=j.bairro;if(j.localidade)$("e-cid").value=j.localidade+"/"+j.uf;lerEnt()}).catch(()=>{})}}
+  if(t.id==="e-cpf"){const d=dig(t.value).slice(0,11);t.value=d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2")}lerEnt()});
+fillEnt();
 setInterval(()=>document.querySelectorAll(".ban .slides").forEach(s=>{const i=[...s.children],k=i.findIndex(x=>x.classList.contains("on"));i[k].classList.remove("on");i[(k+1)%i.length].classList.add("on")}),4000);
 if(ACC){document.querySelectorAll(".acc-only").forEach(x=>x.hidden=false);$("c-senha").required=$("c-senha2").required=true;$("cadtit").textContent="Criar minha conta";$("cad").querySelector("[type=submit]").textContent="Criar minha conta";$("needcad").textContent="Antes de enviar, crie a sua conta ou entre em Minha conta.";carregar()}
 addEventListener("hashchange",view);
